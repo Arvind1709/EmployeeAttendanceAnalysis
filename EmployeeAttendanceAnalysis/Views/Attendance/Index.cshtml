@@ -1,0 +1,53 @@
+﻿@model IEnumerable<EmployeeAttendanceAnalysis.Models.AttendanceModel>
+@{
+    ViewData["Title"] = "Attendance Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <h2>Employee Attendance Records</h2>
+    <form asp-controller="Attendance" asp-action="Index" method="HttpGet">
+        <div class="row">
+            <div class="form-group col-md-6">
+                <label for="dateFilter">Filter by Date:</label>
+                 <input type="date" id="dateFilter" name="dateFilter" class="form-control" />
+            </div>
+            <div class="form-group col-md-6">
+                <label for="departmentFilter">Filter by Department:</label>
+                <select id="departmentFilter" name="departmentFilter" class="form-control">
+                    <option value="">All Departments</option>
+                    <option value="2">HR</option>
+                    <option value="1">IT</option>
+                    <option value="4">Finance</option>
+                    <option value="3">Marketing</option>
+                </select>
+            </div>
+        </div>
+       
+         <button type="submit" class="btn btn-primary">Filter</button>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Employee ID</th>
+                    <th>Employee Name</th>
+                    <th>Department</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var attendance in Model)
+                {
+                    <tr>
+                        <td>@attendance.EmployeeId</td>
+                        <td>@attendance.Employee.Name</td>
+                        <td>@attendance.Employee.Department.DepartmentName</td>
+                        <td>@attendance.AttendanceDate</td>
+                        <td>@attendance.Status</td>
+                    </tr>
+                }
+            </tbody>
+
+    </form>
+</div>
+        
